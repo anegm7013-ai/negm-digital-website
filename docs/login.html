@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل دخول العميل | نجم ديجيتال — Negm Digital</title>
+  <meta name="description" content="سجّل دخولك أو اعمل حساب عميل مجانًا في نجم ديجيتال لمتابعة طلباتك ورسائلك وحالة مشروعك.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="نجم ديجيتال — الرئيسية">
+        <img class="brand-mark" src="assets/logo-icon.svg" alt="" width="42" height="42" aria-hidden="true">
+        <span class="brand-text"><strong>نجم ديجيتال</strong><small lang="en" dir="ltr">NEGM DIGITAL</small></span>
+      </a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html#services">الخدمات</a>
+        <a href="index.html#pricing">الباقات</a>
+        <a href="dashboard.html">لوحتي</a>
+        <a class="nav-cta" href="index.html#contact">اطلب خدمة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="thanks-card">
+        <h1 id="auth-title">تسجيل دخول العميل</h1>
+        <p class="lead-sm">بحسابك تقدر تتابع طلباتك وحالاتها ورسائلك مع فريق نجم ديجيتال من مكان واحد. الحساب مجاني، وكلمة سرك بتتخزن مشفرة عند مزود المصادقة ومش بتوصلنا.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="نوع الدخول">
+          <button type="button" role="tab" data-auth-mode="login">تسجيل الدخول</button>
+          <button type="button" role="tab" data-auth-mode="signup">حساب جديد</button>
+          <button type="button" role="tab" data-auth-mode="reset">نسيت كلمة السر</button>
+        </div>
+
+        <form class="contact-form auth-form" id="auth-form">
+          <div class="field" id="name-field" hidden>
+            <label for="auth-name">الاسم بالكامل</label>
+            <input id="auth-name" type="text" autocomplete="name" placeholder="اسمك" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="auth-email">البريد الإلكتروني *</label>
+            <input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com" required dir="ltr">
+          </div>
+          <div class="field" id="password-field">
+            <label for="auth-password">كلمة السر *</label>
+            <input id="auth-password" type="password" autocomplete="current-password" placeholder="8 حروف على الأقل" minlength="8">
+          </div>
+          <p class="form-error" id="auth-note" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" id="auth-submit" type="submit">تسجيل الدخول</button>
+          <p class="form-note">بإنشاء حساب أنت توافق على <a href="privacy.html">سياسة الخصوصية</a>. بياناتك للتواصل ومتابعة طلبك بس.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> نجم ديجيتال — <a href="index.html">الرئيسية</a> · <a href="privacy.html">الخصوصية</a></p>
+    </div>
+  </footer>
+  <script src="config.js"></script>
+  <script src="auth.js" defer></script>
+  <script src="chat.js" defer></script>
+</body>
+</html>

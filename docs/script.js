@@ -102,3 +102,38 @@
     });
   }
 })();
+
+// Scope estimator: instant deliverables, no fake price.
+(function () {
+  "use strict";
+  var svc = document.getElementById("est-service");
+  var size = document.getElementById("est-size");
+  var out = document.getElementById("est-output");
+  if (!svc || !size || !out) return;
+  var PLANS = {
+    asmr: { label: "إنتاج محتوى ASMR وفيديو", small: "3 فيديوهات عمودية تجريبية + أغلفة وعناوين وكابشنات", medium: "12 فيديو قصيرًا + أغلفة وعناوين وتقويم نشر شهر", large: "محتوى دوري شهري + متابعة أداء وتحسين صيغ بناءً على البيانات" },
+    brand: { label: "تصميم هوية وسوشيال", small: "شعار أساسي + لوحة ألوان وخطوط + 6 قوالب منشورات", medium: "هوية كاملة + قوالب سوشيال وستوري وأغلفة قنوات + دليل استخدام", large: "هوية + قوالب دورية + تصميمات حملات شهرية" },
+    game: { label: "تطوير ألعاب ومواقع بسيطة", small: "صفحة هبوط أو نموذج لعبة أولي قابل للتجربة", medium: "موقع تعريفي كامل أو نسخة لعبة أولى قابلة للعب", large: "تطوير مرحلي + تحديثات ومتابعة إطلاق" },
+    channel: { label: "إدارة قنوات", small: "خطة محتوى أسبوعين + عناوين وكلمات مفتاحية", medium: "خطة شهر + جدولة نشر + تقرير أداء", large: "إدارة شهرية مستمرة + تحسين بناءً على أرقام حقيقية" },
+    product: { label: "منتجات رقمية", small: "منتج رقمي واحد: قالب أو حزمة محتوى + صفحة عرض", medium: "حزمة منتجات + تغليف بصري + صفحة بيع", large: "سلسلة منتجات + تحديثات وإصدارات جديدة" }
+  };
+  function render() {
+    var plan = PLANS[svc.value];
+    out.innerHTML = "<strong>المخرجات المقترحة:</strong> " + plan[size.value] +
+      "<br><strong>الخطوة الجاية:</strong> سجّل طلبك، وهنرد خلال 24 ساعة عمل بعرض سعر ومدة مكتوبين. البداية والاستشارة مجانًا.";
+    var cta = document.getElementById("est-cta");
+    if (cta) cta.onclick = function () {
+      var select = document.getElementById("f-service");
+      var msg = document.getElementById("f-message");
+      if (select) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].text === plan.label) select.selectedIndex = i;
+        }
+      }
+      if (msg && !msg.value) msg.value = "عايز " + plan.label + " — المخرجات المقترحة: " + plan[size.value] + ". هدفي وجمهوري: ";
+    };
+  }
+  svc.addEventListener("change", render);
+  size.addEventListener("change", render);
+  render();
+})();

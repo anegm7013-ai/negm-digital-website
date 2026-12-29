@@ -184,3 +184,36 @@ h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.3;margin:0 0 1rem}
 .ref-box span{color:var(--muted);font-size:.88rem}
 .ref-box strong{font-size:1.6rem;letter-spacing:.06em;color:var(--gold)}
 @media (max-width:640px){.field-row{grid-template-columns:1fr}.thanks-card{padding:1.4rem}}
+
+/* Client account, dashboard, chat, estimator */
+.auth-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.auth-tabs button{flex:1;background:var(--bg);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;font-family:inherit;font-weight:700;cursor:pointer}
+.auth-tabs button.active{background:var(--teal);color:var(--accent-ink);border-color:transparent}
+.auth-form{box-shadow:none}
+.ok-note{color:var(--teal);text-align:center}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;margin-top:1.5rem}
+.request-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.dash-messages{max-height:420px}
+.estimator{display:grid;gap:1.2rem;margin-bottom:1.2rem}
+.est-output{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.35);border-radius:14px;padding:1rem 1.2rem;color:var(--muted)}
+.est-output strong{color:var(--text)}
+.account-points{margin-top:1.2rem}
+.chat-launcher{position:fixed;bottom:1.1rem;inset-inline-start:1.1rem;z-index:60;background:var(--teal);color:var(--accent-ink);border:0;border-radius:999px;padding:.8rem 1.3rem;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:var(--shadow)}
+.chat-launcher:hover{filter:brightness(1.08)}
+.chat-panel{position:fixed;bottom:4.6rem;inset-inline-start:1.1rem;z-index:60;width:min(380px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1rem 1.1rem;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.chat-head small{display:block;color:var(--muted);font-size:.8rem}
+.chat-close{background:none;border:0;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+.chat-log{padding:1rem;display:grid;gap:.7rem;overflow-y:auto;max-height:340px;align-content:start}
+.msg{max-width:88%;padding:.65rem .9rem;border-radius:16px;background:var(--bg-2);border:1px solid var(--line)}
+.msg p{margin:0}
+.msg small{color:var(--muted);font-size:.75rem}
+.msg-me{justify-self:start;background:rgba(45,212,191,.16);border-color:rgba(45,212,191,.4)}
+.msg-team{justify-self:end}
+.chat-quick{display:flex;gap:.45rem;flex-wrap:wrap;padding:0 1rem .8rem}
+.chat-quick button{background:var(--bg);color:var(--teal);border:1px solid rgba(45,212,191,.45);border-radius:999px;padding:.3rem .8rem;font-family:inherit;font-weight:700;cursor:pointer}
+.chat-form{display:flex;gap:.6rem;padding:.9rem;border-top:1px solid var(--line)}
+.chat-form input{flex:1;font-family:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.65rem 1rem;min-width:0}
+.chat-form input:focus{outline:2px solid var(--teal);outline-offset:1px}
+@media (max-width:920px){.dash-grid{grid-template-columns:1fr}}

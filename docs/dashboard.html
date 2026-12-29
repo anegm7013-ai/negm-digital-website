@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة العميل | نجم ديجيتال — Negm Digital</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="نجم ديجيتال — الرئيسية">
+        <img class="brand-mark" src="assets/logo-icon.svg" alt="" width="42" height="42" aria-hidden="true">
+        <span class="brand-text"><strong>نجم ديجيتال</strong><small lang="en" dir="ltr">NEGM DIGITAL</small></span>
+      </a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html#services">الخدمات</a>
+        <a href="login.html">تسجيل الدخول</a>
+        <button class="btn btn-ghost" id="logout-btn" type="button" hidden>تسجيل الخروج</button>
+        <a class="nav-cta" href="index.html#contact">اطلب خدمة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" id="dashboard">
+    <div class="container">
+      <p class="eyebrow">لوحة العميل · <span lang="en" dir="ltr">Client Dashboard</span></p>
+      <h1>طلباتك ورسائلك</h1>
+      <p class="lead-sm" id="dash-status">جاري تحميل لوحتك…</p>
+      <p class="form-error" id="dash-note" role="alert" hidden></p>
+
+      <div class="dash-grid">
+        <section aria-label="طلباتي">
+          <h2>طلباتي وحالاتها</h2>
+          <div id="my-requests" class="cards"></div>
+
+          <h2>طلب خدمة جديد</h2>
+          <form class="contact-form" id="new-request-form">
+            <div class="field">
+              <label for="nr-service">الخدمة *</label>
+              <select id="nr-service" required>
+                <option value="">— اختر الخدمة —</option>
+                <option>إنتاج محتوى ASMR وفيديو</option>
+                <option>تصميم هوية وسوشيال</option>
+                <option>تطوير ألعاب ومواقع بسيطة</option>
+                <option>إدارة قنوات</option>
+                <option>منتجات رقمية</option>
+                <option>لسه مش متأكد — عايز استشارة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nr-budget">الميزانية التقريبية (اختياري)</label>
+              <select id="nr-budget">
+                <option value="">— لسه بحددها —</option>
+                <option>أقل من 50 دولار</option>
+                <option>50 – 150 دولار</option>
+                <option>150 – 500 دولار</option>
+                <option>أكثر من 500 دولار</option>
+                <option>ميزانية شهرية مستمرة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nr-details">تفاصيل المشروع *</label>
+              <textarea id="nr-details" rows="4" required minlength="20" maxlength="4000"
+                placeholder="هدفك، جمهورك، والمخرجات اللي محتاجها"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">إرسال الطلب</button>
+          </form>
+        </section>
+
+        <section aria-label="رسائلي مع الفريق">
+          <h2>رسائلي مع الفريق</h2>
+          <p class="lead-sm">رد الفريق الأولي خلال 24 ساعة عمل، وردود الفريق بتظهر هنا لحظيًا.</p>
+          <div id="my-messages" class="chat-log dash-messages"></div>
+          <form class="chat-form" id="new-message-form">
+            <input id="nm-body" type="text" maxlength="1000" autocomplete="off"
+              placeholder="اكتب رسالتك للفريق…" aria-label="رسالتك للفريق">
+            <button class="btn btn-primary" type="submit">ابعت</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© 2026 نجم ديجيتال — <a href="index.html">الرئيسية</a> · <a href="privacy.html">الخصوصية</a></p>
+    </div>
+  </footer>
+  <script src="config.js"></script>
+  <script src="auth.js" defer></script>
+  <script src="chat.js" defer></script>
+</body>
+</html>

@@ -40,29 +40,65 @@
     });
   });
 
-  // Contact form: builds a mailto: link locally. Nothing is sent or stored by the site.
+  // Client request form: real submission via FormSubmit (free form-to-email).
+  // Generates a reference number, sets reply-to + autoresponse, then submits.
   var form = document.getElementById("contact-form");
   if (form) {
     form.addEventListener("submit", function (event) {
-      event.preventDefault();
       var name = document.getElementById("f-name").value.trim();
+      var email = document.getElementById("f-email").value.trim();
       var service = document.getElementById("f-service").value;
       var message = document.getElementById("f-message").value.trim();
       var error = document.getElementById("form-error");
 
-      if (!name || !message) {
-        if (error) error.hidden = false;
-        (!name ? document.getElementById("f-name") : document.getElementById("f-message")).focus();
-        return;
+      function fail(msg, id) {
+        event.preventDefault();
+        if (error) { error.textContent = msg; error.hidden = false; }
+        var el = document.getElementById(id);
+        if (el) el.focus();
       }
+      if (!name) return fail("من فضلك اكتب اسمك.", "f-name");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("من فضلك اكتب بريدًا إلكترونيًا صحيحًا عشان نعرف نرد عليك.", "f-email");
+      if (!service) return fail("من فضلك اختر الخدمة المطلوبة.", "f-service");
+      if (message.length < 20) return fail("احكي تفاصيل مشروعك في 20 حرف على الأقل عشان نقدر نرد بعرض مفيد.", "f-message");
       if (error) error.hidden = true;
 
-      var subject = "طلب استشارة مجانية — " + service;
-      var body = "الاسم: " + name + "\nالخدمة: " + service + "\n\n" + message;
-      window.location.href =
-        "mailto:anegm7013@gmail.com" +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+      var now = new Date();
+      var stamp = String(now.getFullYear()).slice(2) +
+        String(now.getMonth() + 1).padStart(2, "0") +
+        String(now.getDate()).padStart(2, "0");
+      var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      var ref = "ND-" + stamp + "-" + rand;
+
+      document.getElementById("f-reference").value = ref;
+      document.getElementById("f-replyto").value = email;
+      document.getElementById("f-subject").value =
+        "[" + ref + "] طلب خدمة جديد — " + service + " — " + name;
+      document.getElementById("f-autoresponse").value =
+        "أهلًا " + name + "،\n\n" +
+        "شكرًا لتسجيل طلبك عند نجم ديجيتال — Negm Digital.\n" +
+        "رقمك المرجعي: " + ref + "\n" +
+        "الخدمة المطلوبة: " + service + "\n\n" +
+        "استلمنا تفاصيل مشروعك، وهنرد عليك خلال 24 ساعة عمل بأسئلة توضيحية أو عرض سعر ومدة مكتوبين. " +
+        "مفيش أي دفع أو التزام إلا بعد موافقتك على عرض مكتوب.\n" +
+        "لو احتجت تضيف معلومة، رد على الرسالة دي واذكر رقمك المرجعي.\n\n" +
+        "— فريق نجم ديجيتال\n\n" +
+        "Hello " + name + ", thank you for registering your request with Negm Digital. " +
+        "Your reference number is " + ref + " (" + service + "). " +
+        "We will reply within one business day with clarifying questions or a written quote and timeline. " +
+        "No payment or commitment is required until you approve a written offer.";
+
+      try {
+        sessionStorage.setItem("nd_last_ref", ref);
+        sessionStorage.setItem("nd_last_name", name);
+        sessionStorage.setItem("nd_last_service", service);
+      } catch (e) { /* private mode: reference still travels in the email */ }
+
+      var btn = document.getElementById("submit-btn");
+      if (btn) { btn.disabled = true; btn.textContent = "جاري إرسال طلبك…"; }
+      // No preventDefault: the browser posts the form to FormSubmit,
+      // which emails the company inbox, auto-replies to the client,
+      // then redirects to thanks.html.
     });
   }
 })();

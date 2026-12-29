@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تم استلام طلبك | نجم ديجيتال — Negm Digital</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="نجم ديجيتال — الرئيسية">
+        <img class="brand-mark" src="assets/logo-icon.svg" alt="" width="42" height="42" aria-hidden="true">
+        <span class="brand-text">
+          <strong>نجم ديجيتال</strong>
+          <small lang="en" dir="ltr">NEGM DIGITAL</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html#services">الخدمات</a>
+        <a href="index.html#work">نماذج الأعمال</a>
+        <a class="nav-cta" href="index.html#contact">طلب جديد</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <div class="thanks-card">
+          <div class="thanks-icon" aria-hidden="true">✓</div>
+          <h1>تم استلام طلبك بنجاح</h1>
+          <p class="lead-sm" id="thanks-line">شكرًا لثقتك في نجم ديجيتال. طلبك وصل لبريد الشركة، وهيوصلك تأكيد على بريدك الإلكتروني.</p>
+
+          <div class="ref-box" id="ref-box" hidden>
+            <span>رقمك المرجعي — احتفظ بيه لأي متابعة</span>
+            <strong lang="en" dir="ltr" id="ref-number"></strong>
+          </div>
+
+          <h2>إيه اللي هيحصل بعد كده؟</h2>
+          <ol class="request-steps">
+            <li><strong>تأكيد فوري:</strong> رسالة تأكيد تلقائية على بريدك فيها رقمك المرجعي ونسخة من طلبك. لو ما وصلتش خلال دقائق، شيّك على مجلد الرسائل غير المرغوبة (Spam).</li>
+            <li><strong>ردنا خلال 24 ساعة عمل:</strong> هنبعت لك أسئلة توضيحية لو محتاجين تفاصيل، أو عرض سعر ومدة مكتوبين لو النطاق واضح.</li>
+            <li><strong>موافقتك أولًا:</strong> مفيش دفع ولا بدء تنفيذ إلا بعد موافقتك الصريحة على العرض المكتوب.</li>
+            <li><strong>التنفيذ والتسليم:</strong> بعد الاتفاق بنشاركك نسخًا أولية أثناء الشغل، وتستلم ملفاتك جاهزة للاستخدام.</li>
+          </ol>
+
+          <p class="lead-sm">
+            عايز تضيف معلومة أو تعدّل طلبك؟ رد على رسالة التأكيد واذكر رقمك المرجعي،
+            أو ابعت لنا على <a href="mailto:anegm7013@gmail.com" lang="en" dir="ltr">anegm7013@gmail.com</a>
+          </p>
+          <p><a class="btn btn-primary" href="index.html">رجوع للرئيسية</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> نجم ديجيتال · <span lang="en" dir="ltr">Negm Digital</span> — مشروع رقمي ناشئ.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var y = document.getElementById("year");
+      if (y) y.textContent = String(new Date().getFullYear());
+      try {
+        var ref = sessionStorage.getItem("nd_last_ref");
+        var name = sessionStorage.getItem("nd_last_name");
+        var service = sessionStorage.getItem("nd_last_service");
+        if (ref) {
+          document.getElementById("ref-number").textContent = ref;
+          document.getElementById("ref-box").hidden = false;
+        }
+        if (name) {
+          document.getElementById("thanks-line").textContent =
+            "أهلًا " + name + "، شكرًا لثقتك في نجم ديجيتال. طلبك" +
+            (service ? " (" + service + ")" : "") +
+            " وصل لبريد الشركة، وهيوصلك تأكيد على بريدك الإلكتروني.";
+        }
+      } catch (e) { /* storage unavailable: generic confirmation still shows */ }
+    })();
+  </script>
+</body>
+</html>

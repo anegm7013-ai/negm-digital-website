@@ -33,7 +33,7 @@
         <a href="#standards">الكفاءات</a>
         <a href="#pricing">الباقات</a>
         <a href="#faq">الأسئلة الشائعة</a>
-        <a class="nav-cta" href="#contact">ابدأ مجانًا</a>
+        <a class="nav-cta" href="#contact">اطلب خدمة</a>
       </nav>
     </div>
   </header>
@@ -51,7 +51,7 @@
             بداية مجانية للاستشارة وتحديد النطاق، من غير التزام ومن غير أرقام وهمية.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">اطلب استشارة مجانية</a>
+            <a class="btn btn-primary" href="#contact">سجّل طلبك مجانًا</a>
             <a class="btn btn-ghost" href="#work">شوف نماذج الأعمال</a>
           </div>
           <ul class="hero-points">
@@ -365,40 +365,63 @@
           <div class="faq-item">
             <h3><button class="faq-q" type="button" aria-expanded="false">إزاي أبدأ؟</button></h3>
             <div class="faq-a" hidden>
-              <p>ابعت رسالة من نموذج التواصل تحت أو مباشرة على البريد، فيها فكرتك وهدفك وأي روابط مفيدة، وهنرد عليك بالخطوة الجاية.</p>
+              <p>اضغط «اطلب خدمة» واملأ نموذج تسجيل الطلب تحت: اسمك وبريدك والخدمة وتفاصيل مشروعك. بعد الإرسال هيظهر لك رقم مرجعي، وهيوصلك تأكيد على بريدك، وهنرد عليك خلال 24 ساعة عمل بالخطوة الجاية.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- Contact / client request registration -->
     <section class="section" id="contact">
       <div class="container contact-grid">
         <div>
-          <p class="eyebrow">تواصل · <span lang="en" dir="ltr">Contact</span></p>
-          <h2>احكي لنا فكرتك، ونبدأ من أبسط خطوة</h2>
+          <p class="eyebrow">تسجيل طلب عميل · <span lang="en" dir="ltr">Request a Service</span></p>
+          <h2>سجّل طلبك، وخد رقم مرجعي فورًا</h2>
           <p class="lead-sm">
-            املأ النموذج وهيتفتح برنامج البريد عندك برسالة جاهزة، أو ابعت مباشرة على:
+            املأ النموذج واضغط «إرسال الطلب». طلبك هيوصل مباشرة لبريد الشركة،
+            وهيظهر لك رقم مرجعي تحتفظ بيه، وهيوصلك تأكيد تلقائي على بريدك.
           </p>
-          <p class="email-line">
+          <ol class="request-steps">
+            <li><strong>سجّل طلبك</strong> بالنموذج ده — من غير حساب ولا كلمة سر.</li>
+            <li><strong>استلم الرقم المرجعي</strong> ورسالة التأكيد على بريدك.</li>
+            <li><strong>هنرد خلال 24 ساعة عمل</strong> بأسئلة توضيحية أو عرض سعر ومدة مكتوبين.</li>
+            <li><strong>مفيش دفع ولا التزام</strong> إلا بعد موافقتك على عرض مكتوب.</li>
+          </ol>
+          <p class="lead-sm">تفضّل البريد المباشر؟
             <a href="mailto:anegm7013@gmail.com" lang="en" dir="ltr">anegm7013@gmail.com</a>
           </p>
           <ul class="check-list">
-            <li>رد على الاستشارات الجادة بأسرع ما يمكن</li>
-            <li>معلوماتك بتفضل بينا، ومش بتتشارك مع طرف تالت</li>
-            <li>مفيش التزام بعد الاستشارة المجانية</li>
+            <li>معلوماتك بتستخدم للرد على طلبك بس، ومش بتتباع ولا بتتشارك تسويقيًا</li>
+            <li>الاستشارة الأولى وتحديد النطاق مجانًا</li>
           </ul>
         </div>
 
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/anegm7013@gmail.com" method="POST">
+          <input type="hidden" name="_subject" id="f-subject" value="طلب خدمة جديد — نجم ديجيتال">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://anegm7013-ai.github.io/negm-digital-website/thanks.html">
+          <input type="hidden" name="_replyto" id="f-replyto" value="">
+          <input type="hidden" name="_autoresponse" id="f-autoresponse" value="">
+          <input type="hidden" name="reference_number" id="f-reference" value="">
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field">
-            <label for="f-name">الاسم</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك" required>
+            <label for="f-name">الاسم بالكامل *</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك" required maxlength="120">
           </div>
           <div class="field">
-            <label for="f-service">الخدمة اللي مهتم بيها</label>
-            <select id="f-service" name="service">
+            <label for="f-email">البريد الإلكتروني *</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="160" dir="ltr">
+            <small class="field-hint">هنبعت التأكيد والرد على البريد ده.</small>
+          </div>
+          <div class="field">
+            <label for="f-phone">الهاتف / واتساب (اختياري)</label>
+            <input id="f-phone" name="phone_whatsapp" type="tel" autocomplete="tel" placeholder="+20 ..." maxlength="30" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="f-service">الخدمة المطلوبة *</label>
+            <select id="f-service" name="service" required>
+              <option value="">— اختر الخدمة —</option>
               <option>إنتاج محتوى ASMR وفيديو</option>
               <option>تصميم هوية وسوشيال</option>
               <option>تطوير ألعاب ومواقع بسيطة</option>
@@ -407,13 +430,34 @@
               <option>لسه مش متأكد — عايز استشارة</option>
             </select>
           </div>
-          <div class="field">
-            <label for="f-message">فكرتك أو طلبك</label>
-            <textarea id="f-message" name="message" rows="5" placeholder="احكي باختصار: هدفك إيه؟ جمهورك مين؟ وأي روابط مفيدة؟" required></textarea>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-budget">الميزانية التقريبية (اختياري)</label>
+              <select id="f-budget" name="budget">
+                <option value="">— لسه بحددها —</option>
+                <option>أقل من 50 دولار</option>
+                <option>50 – 150 دولار</option>
+                <option>150 – 500 دولار</option>
+                <option>أكثر من 500 دولار</option>
+                <option>ميزانية شهرية مستمرة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-deadline">الموعد المطلوب (اختياري)</label>
+              <input id="f-deadline" name="deadline" type="date">
+            </div>
           </div>
-          <p class="form-error" id="form-error" role="alert" hidden>من فضلك اكتب اسمك ورسالتك قبل الإرسال.</p>
-          <button class="btn btn-primary btn-block" type="submit">جهّز الرسالة وافتح البريد</button>
-          <p class="form-note">النموذج لا يرسل ولا يخزّن أي بيانات على موقع — هو بيجهّز رسالة بريد من جهازك فقط.</p>
+          <div class="field">
+            <label for="f-message">تفاصيل المشروع *</label>
+            <textarea id="f-message" name="project_details" rows="5" placeholder="احكي باختصار: هدفك إيه؟ جمهورك مين؟ المخرجات اللي محتاجها؟ وأي روابط مفيدة؟" required minlength="20" maxlength="4000"></textarea>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>أوافق على استخدام بياناتي للتواصل بخصوص هذا الطلب. *</span>
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" id="submit-btn" type="submit">إرسال الطلب واستلام الرقم المرجعي</button>
+          <p class="form-note">بعد الإرسال قد تظهر خطوة تحقق قصيرة ضد الرسائل المزعجة، ثم صفحة تأكيد برقم طلبك. الرد خلال 24 ساعة عمل.</p>
         </form>
       </div>
     </section>
